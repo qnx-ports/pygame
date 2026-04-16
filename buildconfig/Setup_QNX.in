@@ -1,0 +1,2 @@
+#This file defines platform specific modules for QNX
+#No V4L2 camera support on QNX (Linux-specific kernel API)

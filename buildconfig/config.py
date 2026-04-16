@@ -201,6 +201,12 @@ Only SDL2 is supported now.""")
             import config_emsdk as CFG
         except ImportError:
             import buildconfig.config_emsdk as CFG
+    elif sys.platform == 'qnx8':
+        print_('Using QNX configuration...\n')
+        try:
+            import config_qnx as CFG
+        except ImportError:
+            import buildconfig.config_qnx as CFG
     else:
         print_('Using UNIX configuration...\n')
         try:
@@ -218,6 +224,9 @@ Only SDL2 is supported now.""")
     elif sysconfig.get_config_var('MACHDEP') == 'emscripten':
         additional_platform_setup = open(
             os.path.join(BASE_PATH, 'buildconfig', "Setup.Emscripten.SDL2.in")).readlines()
+    elif sys.platform == 'qnx8':
+        additional_platform_setup = open(
+            os.path.join(BASE_PATH, 'buildconfig', "Setup_QNX.in")).readlines()
     else:
         additional_platform_setup = open(
             os.path.join(BASE_PATH, 'buildconfig', "Setup_Unix.in")).readlines()
